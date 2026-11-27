@@ -1,0 +1,11 @@
+* NGSPICE file created from srambc1.ext - technology: sky130A
+
+.subckt srambc1 blb bl vdd vss wl
+X0 blb wl a_30_n360# vss sky130_fd_pr__nfet_01v8 ad=0.21 pd=1.9 as=0.21 ps=1.9 w=0.6 l=0.15
+X1 a_30_n360# a_n200_n360# vss vss sky130_fd_pr__nfet_01v8 ad=0.21 pd=1.9 as=0.21 ps=1.9 w=0.6 l=0.15
+X2 vdd a_30_n360# a_n200_n360# vdd sky130_fd_pr__pfet_01v8 ad=0.38 pd=2.7 as=0.38 ps=2.7 w=0.95 l=0.15
+X3 a_30_n360# a_n200_n360# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.38 pd=2.7 as=0.38 ps=2.7 w=0.95 l=0.15
+X4 vss a_30_n360# a_n200_n360# vss sky130_fd_pr__nfet_01v8 ad=0.21 pd=1.9 as=0.21 ps=1.9 w=0.6 l=0.15
+X5 a_n200_n360# wl bl vss sky130_fd_pr__nfet_01v8 ad=0.21 pd=1.9 as=0.21 ps=1.9 w=0.6 l=0.15
+.ends
+

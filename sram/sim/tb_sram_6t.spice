@@ -1,0 +1,46 @@
+* Post-Layout 6T SRAM Testbench (Write 1 -> Hold/Precharge -> Read -> Write 0)
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include sram_6t_pex.spice
+
+* Power supplies
+Vdd vdd 0 1.8
+Vss vss 0 0
+
+* Instantiate extracted layout: .subckt srambc1 blb bl vdd vss wl
+X1 blb bl vdd vss wl srambc1
+
+* Bitline parasitic capacitances (allows bitlines to float during Read)
+Cbl  bl  0 50f
+Cblb blb 0 50f
+
+* Ideal switch model for Write Driver and Precharge
+.model sw_mod sw(vt=0.9 vh=0.1 ron=50 roff=100Meg)
+
+* Control signals (40ns total):
+* 0-10ns:  Write 1 (wl=1.8, we1=1.8, pre=0)
+* 10-20ns: Hold & Precharge (wl=0, we1=0, pre=1.8)
+* 20-30ns: Read (wl=1.8, we1=0, pre=0)
+* 30-40ns: Write 0 (wl=1.8, we0=1.8, pre=0)
+Vwl  wl  0 PWL(0 0  1n 0  1.1n 1.8  9.9n 1.8  10n 0  20n 0  20.1n 1.8  29.9n 1.8  30n 0  31n 0  31.1n 1.8  40n 1.8)
+Vwe1 we1 0 PWL(0 1.8  9.9n 1.8  10n 0  40n 0)
+Vpre pre 0 PWL(0 0  10.5n 0  10.6n 1.8  19.5n 1.8  19.6n 0  40n 0)
+Vwe0 we0 0 PWL(0 0  30.5n 0  30.6n 1.8  40n 1.8)
+
+* Write 1 drivers (bl -> 1.8V, blb -> 0V)
+S_w1_bl  bl  vdd we1 0 sw_mod
+S_w1_blb blb vss we1 0 sw_mod
+
+* Precharge switches (both bl and blb -> 1.8V)
+S_pre_bl  bl  vdd pre 0 sw_mod
+S_pre_blb blb vdd pre 0 sw_mod
+
+* Write 0 drivers (bl -> 0V, blb -> 1.8V)
+S_w0_bl  bl  vss we0 0 sw_mod
+S_w0_blb blb vdd we0 0 sw_mod
+
+.control
+  tran 10p 40n
+  plot v(wl) v(bl)+2 v(blb)+2
+  plot v(x1.a_n200_n360#) v(x1.a_30_n360#) v(wl)+2
+.endc
+.end

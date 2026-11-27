@@ -1,0 +1,10 @@
+** sch_path: /home/lumin/Desktop/vlsi/sram/sram_6t.sch
+.subckt sram_6t wl vdd bl vss blb
+*.PININFO wl:B vdd:B bl:B vss:B blb:B
+XM44 blb wl net1 vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.6 nf=1
+XM45 vdd net1 net2 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.95 nf=1
+XM46 net2 wl bl vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.6 nf=1
+XM47 net1 net2 vss vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.6 nf=1
+XM48 vss net1 net2 vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.6 nf=1
+XM49 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.95 nf=1
+.ends
